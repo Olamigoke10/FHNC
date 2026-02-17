@@ -38,7 +38,7 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-3 text-sm">
               <li><Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
-              <li><Link to="/leadership" className="text-gray-400 hover:text-white transition-colors">Programs</Link></li>
+              <li><Link to="/programs" className="text-gray-400 hover:text-white transition-colors">Programs</Link></li>
               <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/register" className="text-gray-400 hover:text-white transition-colors">Registration</Link></li>
               <li><Link to="/contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link></li>
@@ -61,9 +61,9 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Driver Training Courses</h3>
             <ul className="space-y-3 text-sm">
-              <li><Link to="/DriverTraining" className="text-gray-400 hover:text-white transition-colors">Class 3 Driver Training</Link></li>
-              <li><Link to="/DriverTraining" className="text-gray-400 hover:text-white transition-colors">Class 5 Driver Training</Link></li>
-              <li><Link to="/DriverTraining" className="text-gray-400 hover:text-white transition-colors">Air Brakes Certification</Link></li>
+              <li><Link to="/driver-training" className="text-gray-400 hover:text-white transition-colors">Class 3 Driver Training</Link></li>
+              <li><Link to="/driver-training" className="text-gray-400 hover:text-white transition-colors">Class 5 Driver Training</Link></li>
+              <li><Link to="/driver-training" className="text-gray-400 hover:text-white transition-colors">Air Brakes Certification</Link></li>
             </ul>
           </div>
 
