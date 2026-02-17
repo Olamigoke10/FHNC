@@ -46,15 +46,15 @@ const ContactUs = () => {
       {/* Header Section */}
       <motion.div className="text-center mb-16" variants={itemVariants}>
         <div className="inline-flex items-center justify-center gap-3 mb-4">
-          <div className="w-2 h-8 bg-gradient-to-b from-blue-600 to-blue-400 rounded-full"></div>
-          <span className="text-sm font-semibold tracking-wider text-blue-600 uppercase">
+          <div className="w-1.5 h-7 bg-gradient-to-b from-blue-600 to-blue-400 rounded-full"></div>
+          <span className="section-label">
             Get In Touch
           </span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
           Contact <span className="text-blue-600">Our Team</span> Today
         </h2>
-        <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+        <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
           Ready to start your training journey or explore partnership opportunities? 
           Our team is here to guide you through the process.
         </p>
@@ -73,14 +73,14 @@ const ContactUs = () => {
           >
             {/* General Enquiries */}
             <motion.div 
-              className="bg-white rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all"
+              className="bg-white rounded-2xl shadow-soft border border-gray-100 hover:shadow-soft-lg hover:border-blue-50/80 transition-all duration-300"
               variants={itemVariants}
             >
               <div className="flex items-center gap-3 mb-4 p-6 pb-0">
-                <div className="p-3 bg-blue-50 rounded-full">
-                  <Info size={24} className="text-blue-600" />
+                <div className="p-3 bg-blue-50 rounded-xl">
+                  <Info size={22} className="text-blue-600" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">General Enquiries</h3>
+                <h3 className="text-lg font-bold text-gray-900">General Enquiries</h3>
               </div>
               <div className="space-y-3 p-6 pt-3">
                 <div className="flex items-center gap-3">
@@ -106,14 +106,14 @@ const ContactUs = () => {
 
             {/* Partnerships */}
             <motion.div 
-              className="bg-white rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all"
+              className="bg-white rounded-2xl shadow-soft border border-gray-100 hover:shadow-soft-lg hover:border-blue-50/80 transition-all duration-300"
               variants={itemVariants}
             >
               <div className="flex items-center gap-3 mb-4 p-6 pb-0">
-                <div className="p-3 bg-blue-50 rounded-full">
-                  <Handshake size={24} className="text-blue-600" />
+                <div className="p-3 bg-blue-50 rounded-xl">
+                  <Handshake size={22} className="text-blue-600" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">Partnerships</h3>
+                <h3 className="text-lg font-bold text-gray-900">Partnerships</h3>
               </div>
               <div className="space-y-3 p-6 pt-3">
                 <div className="flex items-center gap-3">
@@ -143,11 +143,11 @@ const ContactUs = () => {
             className="flex flex-col sm:flex-row gap-4 pt-4"
             variants={itemVariants}
           >
-            <Link to="/register" className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all flex items-center justify-center gap-2">
+            <Link to="/register" className="px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold shadow-soft hover:bg-blue-700 hover:shadow-soft-lg transition-all flex items-center justify-center gap-2">
               <Info size={18} />
               Request Information
             </Link>
-            <Link to="/register" className="px-6 py-3 border-2 border-blue-500 text-blue-600 font-medium rounded-lg hover:bg-blue-50 transition-colors flex items-center justify-center gap-2">
+            <Link to="/register" className="px-6 py-3 rounded-xl border border-blue-200 bg-white/90 text-blue-700 font-semibold text-sm hover:bg-blue-50 transition-all flex items-center justify-center gap-2">
               <Calendar size={18} />
               View Course Calendar
             </Link>

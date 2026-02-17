@@ -8,9 +8,20 @@ html {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   @apply text-gray-900 antialiased;
-  background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 15%, #ffffff 100%);
+  background: linear-gradient(180deg, #fafbfd 0%, #f1f5f9 8%, #ffffff 22%, #ffffff 100%);
+  letter-spacing: 0.01em;
+}
+
+/* Section label (small caps above headings) */
+.section-label {
+  @apply text-xs font-semibold tracking-section text-blue-600 uppercase text-opacity-90;
+}
+
+/* Finer headings */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
 }
 
 /* Focus and selection for accessibility */

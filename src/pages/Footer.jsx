@@ -4,17 +4,17 @@ import { Facebook, Twitter, Instagram, Linkedin, MapPin, Phone, Mail } from 'luc
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white pt-16 pb-8 ">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
+    <footer className="bg-gray-900 text-white pt-16 pb-10 border-t border-gray-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           
           {/* Logo and Description */}
           <div className="space-y-4">
-            <div className="flex items-center">
-              <img src={logo} alt="FNHC Logo" className="h-12 w-auto" />
-              <span className="ml-3 text-xl font-bold">FNHC</span>
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="FNHC Logo" className="h-11 w-auto" />
+              <span className="text-xl font-bold tracking-tight">FNHC</span>
             </div>
-            <p className="text-gray-400 text-sm">
+            <p className="text-gray-400 text-sm leading-relaxed">
               Empowering Indigenous communities through comprehensive driver training and leadership development.
             </p>
             <div className="flex space-x-4">

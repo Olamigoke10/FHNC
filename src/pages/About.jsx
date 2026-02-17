@@ -3,32 +3,31 @@ import AboutImg from "../assets/images/Aboutus.png";
 
 const About = () => {
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24 bg-gray-50 rounded-3xl my-12" id="about">
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24 bg-gradient-to-br from-gray-50 to-slate-50/50 rounded-2.5xl my-14 border border-gray-100 shadow-soft" id="about">
       <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
         {/* Image Column */}
         <div className="md:w-1/2 relative">
-          <div className="relative before:absolute before:-inset-4 before:rounded-2xl before:bg-gradient-to-br before:from-blue-50 before:to-blue-100 before:opacity-70 before:-z-10">
+          <div className="relative before:absolute before:-inset-3 before:rounded-2xl before:bg-gradient-to-br before:from-blue-50/80 before:to-slate-100/60 before:-z-10">
             <img
               src={AboutImg}
               alt="About Us"
-              className="w-full h-auto rounded-xl shadow-2xl object-cover transform transition-all duration-500 hover:scale-[1.02]"
+              className="w-full h-auto rounded-2xl shadow-soft-xl object-cover ring-1 ring-black/5 transition-all duration-500 hover:shadow-soft-xl"
             />
           </div>
-          <div className="absolute -bottom-6 -left-6 w-24 h-24 bg-blue-200 rounded-full opacity-20 -z-10"></div>
+          <div className="absolute -bottom-4 -left-4 w-20 h-20 bg-blue-100 rounded-full opacity-40 -z-10"></div>
         </div>
 
         {/* Text Column */}
         <div className="md:w-1/2 space-y-8">
-          {/* Section Header */}
           <div className="space-y-4">
             <div className="inline-flex items-center gap-3">
-              <div className="w-2 h-8 bg-gradient-to-b from-blue-600 to-blue-400 rounded-full"></div>
-              <span className="text-sm font-semibold tracking-wider text-blue-600 uppercase">
+              <div className="w-1.5 h-7 bg-gradient-to-b from-blue-600 to-blue-400 rounded-full"></div>
+              <span className="section-label">
                 Our Story
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-               <span className="text-blue-600">Excellence</span> in Workforce Development
+              <span className="text-blue-600">Excellence</span> in Workforce Development
             </h2>
           </div>
 
