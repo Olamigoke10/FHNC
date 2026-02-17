@@ -173,7 +173,7 @@ const DriverTrainingPreview = () => {
               variants={cardHoverVariants}
             >
               <Link
-                to="/DriverTraining"
+                to="/driver-training"
                 className="inline-flex items-center justify-center"
               >
                 Explore Programs

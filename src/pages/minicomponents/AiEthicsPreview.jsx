@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { FaBrain, FaShieldAlt, FaUserTie, FaChartLine, FaArrowRight } from "react-icons/fa";
 
 // Animation variants for the AI Ethics Preview section
@@ -158,16 +159,17 @@ const AiEthicsPreview = () => {
             className="md:w-1/3 text-center"
             whileHover="hover"
           >
-            <motion.a
-              href="/AiEthics"
-              className="inline-flex items-center justify-center px-8 py-3.5 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg text-white font-medium shadow-lg hover:shadow-xl transition-all group"
-              variants={cardHoverVariants}
-            >
-              Explore AI Ethics
-              <motion.span variants={arrowVariants}>
-                <FaArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </motion.span>
-            </motion.a>
+            <motion.div variants={cardHoverVariants}>
+              <Link
+                to="/ai-ethics"
+                className="inline-flex items-center justify-center px-8 py-3.5 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg text-white font-medium shadow-lg hover:shadow-xl transition-all group"
+              >
+                Explore AI Ethics
+                <motion.span variants={arrowVariants}>
+                  <FaArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                </motion.span>
+              </Link>
+            </motion.div>
             <p className="text-sm text-gray-600 mt-4">
               Or <a href="/contact" className="text-purple-600 hover:underline">contact us</a> for a customized program
             </p>

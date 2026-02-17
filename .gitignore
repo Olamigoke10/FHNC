@@ -23,3 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 
+.dist/
+
+# Environment (do not commit secrets)
+.env
+.env.local
+.env.*.local

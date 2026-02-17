@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarDays, Clock, User, ArrowRight, X, AlertCircle, Meh } from 'lucide-react';
-
-const API_URL = 'https://fhnc-backend.onrender.com/api/blogs/posts/';
+import { getBlogPosts } from '../api';
 
 const BlogsSection = () => {
   const [blogs, setBlogs] = useState([]);
@@ -12,22 +11,10 @@ const BlogsSection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        const response = await fetch(API_URL);
-        if (!response.ok) {
-          throw new Error('Failed to fetch blogs');
-        }
-        const data = await response.json();
-        setBlogs(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBlogs();
+    getBlogPosts()
+      .then(setBlogs)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
   }, []);
 
   const openModal = (blog) => {
