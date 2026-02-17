@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 import RegisterPng from "../assets/images/Register.png";
 import EmailJpg from "../assets/images/emailing.jpg";
-import { CheckCircle, Calendar, Upload, CreditCard } from "lucide-react";
+import { CheckCircle } from "lucide-react";
+import { getCourses, register as registerApi } from "../api";
 
 const Register = () => {
   const form = useRef();
   const [status, setStatus] = useState("");
-
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [courses, setCourses] = useState([]);
   const [formData, setFormData] = useState({
     name: "",
@@ -16,52 +17,45 @@ const Register = () => {
     message: ""
   });
 
-    useEffect(() => {
-    fetch("https://fhnc-backend.onrender.com/api/Register/courses/") // Your Django endpoint
-      .then((res) => res.json())
-      .then((data) => setCourses(data))
+  useEffect(() => {
+    getCourses()
+      .then(setCourses)
       .catch((err) => console.error(err));
   }, []);
 
-  // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Handle registration submission
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    fetch("https://fhnc-backend.onrender.com/api/Register/register/", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData),
-    })
-      .then((res) => {
-        if (res.ok) {
-          setStatus("✅ Registration successful!");
-          setFormData({ name: "", email: "", course: "", message: "" });
-        } else {
-          setStatus("❌ Failed to register. Try again.");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-        setStatus("❌ Failed to register. Try again.");
-      });
+    setIsSubmitting(true);
+    setStatus("");
+    try {
+      await registerApi(formData);
+      setStatus("✅ Registration successful!");
+      setFormData({ name: "", email: "", course: "", message: "" });
+    } catch (err) {
+      console.error(err);
+      setStatus(err.message ? `❌ ${err.message}` : "❌ Failed to register. Try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const sendEmail = (e) => {
     e.preventDefault();
 
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus("❌ Email not configured. Please set EmailJS env variables.");
+      return;
+    }
     emailjs
-      .sendForm(
-        "service_hbq68nn",
-        "template_ghlnmlh",
-        form.current,
-        "J29WGi3B88Ti_SbyW"
-      )
+      .sendForm(serviceId, templateId, form.current, publicKey)
       .then(
         (result) => {
           console.log("Email sent:", result.text);
@@ -282,9 +276,10 @@ const Register = () => {
 
         <button
           type="submit"
-          className="w-full py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition"
+          disabled={isSubmitting}
+          className="w-full py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          Register
+          {isSubmitting ? "Submitting…" : "Register"}
         </button>
 
         {/* Status */}

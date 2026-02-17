@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
 import About from './pages/About';
 import Programs from './pages/Programs';
@@ -25,7 +25,8 @@ function App() {
 
     const loadAssets = async () => {
       try {
-        await new Promise(resolve => setTimeout(resolve, 2000));
+        // Short delay for initial paint; preloader shows briefly
+        await new Promise(resolve => setTimeout(resolve, 600));
       } catch (error) {
         console.error("Error loading assets:", error);
       } finally {
@@ -39,6 +40,27 @@ function App() {
   useEffect(() => {
     document.body.style.overflow = isLoading ? 'hidden' : 'auto';
   }, [isLoading]);
+
+  // Botpress Web Chat: init only when env vars are set
+  useEffect(() => {
+    const clientId = import.meta.env.VITE_BOTPRESS_CLIENT_ID;
+    const botId = import.meta.env.VITE_BOTPRESS_BOT_ID;
+    if (!clientId || !botId || typeof window.botpressWebChat?.init !== 'function') return;
+    const init = () => {
+      if (window.botpressWebChat?.init) {
+        window.botpressWebChat.init({
+          clientId,
+          botId,
+          hostUrl: "https://cdn.botpress.cloud/webchat/v0",
+          messagingUrl: "https://messaging.botpress.cloud",
+          botName: "FHNC Assistant",
+        });
+      }
+    };
+    if (window.botpressWebChat?.init) init();
+    else window.addEventListener('load', init);
+    return () => window.removeEventListener('load', init);
+  }, []);
 
   return (
     <div className={`flex flex-col min-h-screen ${isLoading ? 'overflow-hidden h-screen' : ''}`}>
@@ -54,8 +76,10 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/blog" element={<Blog />} />
-          <Route path="/AiEthics" element={<AiEthics />} />
-          <Route path="/DriverTraining" element={<DriverTraining />} />
+          <Route path="/ai-ethics" element={<AiEthics />} />
+          <Route path="/driver-training" element={<DriverTraining />} />
+          <Route path="/AiEthics" element={<Navigate to="/ai-ethics" replace />} />
+          <Route path="/DriverTraining" element={<Navigate to="/driver-training" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
