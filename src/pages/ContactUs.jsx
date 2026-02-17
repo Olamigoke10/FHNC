@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import ContactImg from "../assets/images/Contact.png";
 import { Phone, Mail, MapPin, Clock, Calendar, Info, Handshake } from "lucide-react";
 
@@ -142,14 +143,14 @@ const ContactUs = () => {
             className="flex flex-col sm:flex-row gap-4 pt-4"
             variants={itemVariants}
           >
-            <button className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all flex items-center justify-center gap-2">
+            <Link to="/register" className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all flex items-center justify-center gap-2">
               <Info size={18} />
               Request Information
-            </button>
-            <button className="px-6 py-3 border-2 border-blue-500 text-blue-600 font-medium rounded-lg hover:bg-blue-50 transition-colors flex items-center justify-center gap-2">
+            </Link>
+            <Link to="/register" className="px-6 py-3 border-2 border-blue-500 text-blue-600 font-medium rounded-lg hover:bg-blue-50 transition-colors flex items-center justify-center gap-2">
               <Calendar size={18} />
               View Course Calendar
-            </button>
+            </Link>
           </motion.div>
 
           {/* Image */}
