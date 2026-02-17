@@ -18,16 +18,16 @@ const Footer = () => {
               Empowering Indigenous communities through comprehensive driver training and leadership development.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400" aria-label="Facebook">
                 <Facebook size={20} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400" aria-label="Twitter">
                 <Twitter size={20} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400" aria-label="Instagram">
                 <Instagram size={20} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400" aria-label="LinkedIn">
                 <Linkedin size={20} />
               </a>
             </div>
@@ -47,13 +47,11 @@ const Footer = () => {
 
           {/* Programs */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Courses</h3>
+            <h3 className="text-lg font-semibold mb-4">AI & Leadership Courses</h3>
             <ul className="space-y-3 text-sm">
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Governance & Lifecycle Management</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Bias, Fairness & Explainability</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Regulation & Compliance</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Risk Assessment & Monitoring</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Policy Design & Stakeholder Engagement</a></li>
+              <li><Link to="/ai-ethics" className="text-gray-400 hover:text-white transition-colors">AI Ethics Training</Link></li>
+              <li><Link to="/leadership" className="text-gray-400 hover:text-white transition-colors">Indigenous Leadership</Link></li>
+              <li><Link to="/programs" className="text-gray-400 hover:text-white transition-colors">All Programs</Link></li>
             </ul>
           </div>
 
@@ -81,11 +79,11 @@ const Footer = () => {
               </div>
               <div className="flex items-center">
                 <Phone className="flex-shrink-0 mr-3 text-blue-400" size={18} />
-                <a href="tel:+1234567890" className="text-gray-400 hover:text-white transition-colors">780-804-0718</a>
+                <a href="tel:780-804-0718" className="text-gray-400 hover:text-white transition-colors">780-804-0718</a>
               </div>
               <div className="flex items-center">
                 <Mail className="flex-shrink-0 mr-3 text-blue-400" size={18} />
-                <a href="mailto:info@firstnationcontraction.biz" className="text-gray-400 hover:text-white transition-colors">operations@firstnationcontracting.biz</a>
+                <a href="mailto:operations@firstnationcontracting.biz" className="text-gray-400 hover:text-white transition-colors break-all">operations@firstnationcontracting.biz</a>
               </div>
             </div>
           </div>

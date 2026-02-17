@@ -133,13 +133,13 @@ const Home = () => {
         {/* Text content */}
         <div className="md:w-1/2 text-center md:text-left space-y-6">
           <motion.h1 
-            className="text-1xl sm:text-3xl md:text-5xl font-bold text-gray-900 leading-tight"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight"
             variants={textVariants}
           >
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-blue-600">
-               Empowering Communities & 
-            </span>{" "}
-           Businesses with Expert Training Programs
+              Empowering Communities &{" "}
+            </span>
+            Businesses with Expert Training Programs
           </motion.h1>
           
           <motion.p 
@@ -155,15 +155,24 @@ const Home = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
             variants={containerVariants}
           >
-            <Link href="/contact">
-            <motion.button 
-              type="button" 
-              className="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-blue-500 rounded-lg text-white font-medium shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 group"
-              variants={buttonVariants}
-            >
-              Contact Us
-              <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">→</span>
-            </motion.button>
+            <Link to="/contact">
+              <motion.button 
+                type="button" 
+                className="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-blue-500 rounded-lg text-white font-medium shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 group"
+                variants={buttonVariants}
+              >
+                Contact Us
+                <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">→</span>
+              </motion.button>
+            </Link>
+            <Link to="/programs">
+              <motion.button 
+                type="button" 
+                className="px-8 py-3.5 border-2 border-blue-500 rounded-lg text-blue-600 font-medium hover:bg-blue-50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                variants={buttonVariants}
+              >
+                Explore Programs
+              </motion.button>
             </Link>
             
             {/* <motion.button 
@@ -362,24 +371,25 @@ const Home = () => {
     className="flex flex-col sm:flex-row gap-4 justify-center"
     variants={containerVariants}
   >
-    <Link href="/contact">
-    <motion.button 
-      type="button" 
-      className="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-blue-500 rounded-lg text-white font-medium shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 group"
-      variants={buttonVariants}
-    >
-      Contact Us
-      <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">→</span>
-    </motion.button>
+    <Link to="/contact">
+      <motion.button 
+        type="button" 
+        className="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-blue-500 rounded-lg text-white font-medium shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 group"
+        variants={buttonVariants}
+      >
+        Contact Us
+        <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">→</span>
+      </motion.button>
     </Link>
-    
-    {/* <motion.button 
-      type="button" 
-      className="px-8 py-3.5 border-2 border-blue-500 rounded-lg text-blue-600 font-medium hover:bg-blue-50 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-      variants={buttonVariants}
-    >
-      Request Proposal
-    </motion.button> */}
+    <Link to="/programs">
+      <motion.button 
+        type="button" 
+        className="px-8 py-3.5 border-2 border-blue-500 rounded-lg text-blue-600 font-medium hover:bg-blue-50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        variants={buttonVariants}
+      >
+        View All Programs
+      </motion.button>
+    </Link>
   </motion.div>
 </motion.div>
 

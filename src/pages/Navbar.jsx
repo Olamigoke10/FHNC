@@ -60,7 +60,7 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex-shrink-0 w-14 md:w-16 ">
             <NavLink to="/" className="flex items-center">
-              <img src={logo} alt="Logo" className=" font-extrabold" />
+              <img src={logo} alt="FHNC – First Nation Horizon Contracting" className="w-full h-auto font-extrabold" />
             </NavLink>
           </div>
 
