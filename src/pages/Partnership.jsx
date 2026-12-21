@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Building2, Globe, ClipboardList, ArrowRight } from "lucide-react";
 
 const Partnership = () => {
@@ -73,13 +74,13 @@ const Partnership = () => {
             
             {/* Footer */}
             <div className="px-6 pb-6">
-              <a 
-                href="#contact" 
+              <Link
+                to="/contact"
                 className="inline-flex items-center text-blue-600 font-medium hover:text-blue-700 transition-colors"
               >
                 Learn about partnership opportunities
                 <ArrowRight size={18} className="ml-2 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
             </div>
           </div>
         ))}
@@ -92,9 +93,9 @@ const Partnership = () => {
           <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
             Whether you're an employer looking for skilled drivers or a community seeking training solutions, we'd love to discuss how we can work together.
           </p>
-          <button className="px-8 py-3 bg-blue-600 text-white font-medium rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all duration-300">
+          <Link to="/contact" className="inline-block px-8 py-3 bg-blue-600 text-white font-medium rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all duration-300">
             Contact Our Partnership Team
-          </button>
+          </Link>
         </div>
       </div>
     </section>
