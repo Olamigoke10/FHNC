@@ -155,7 +155,7 @@ const Home = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
             variants={containerVariants}
           >
-            <Link href="/contact">
+            <Link to="/contact">
             <motion.button 
               type="button" 
               className="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-blue-500 rounded-lg text-white font-medium shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 group"
@@ -362,7 +362,7 @@ const Home = () => {
     className="flex flex-col sm:flex-row gap-4 justify-center"
     variants={containerVariants}
   >
-    <Link href="/contact">
+    <Link to="/contact">
     <motion.button 
       type="button" 
       className="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-blue-500 rounded-lg text-white font-medium shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 group"

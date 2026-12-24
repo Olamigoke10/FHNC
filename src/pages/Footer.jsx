@@ -49,11 +49,11 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Courses</h3>
             <ul className="space-y-3 text-sm">
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Governance & Lifecycle Management</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Bias, Fairness & Explainability</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Regulation & Compliance</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Risk Assessment & Monitoring</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Policy Design & Stakeholder Engagement</a></li>
+              <li><Link to="/ai-ethics" className="text-gray-400 hover:text-white transition-colors">Governance & Lifecycle Management</Link></li>
+              <li><Link to="/ai-ethics" className="text-gray-400 hover:text-white transition-colors">Bias, Fairness & Explainability</Link></li>
+              <li><Link to="/ai-ethics" className="text-gray-400 hover:text-white transition-colors">Regulation & Compliance</Link></li>
+              <li><Link to="/ai-ethics" className="text-gray-400 hover:text-white transition-colors">Risk Assessment & Monitoring</Link></li>
+              <li><Link to="/ai-ethics" className="text-gray-400 hover:text-white transition-colors">Policy Design & Stakeholder Engagement</Link></li>
             </ul>
           </div>
 
@@ -81,11 +81,11 @@ const Footer = () => {
               </div>
               <div className="flex items-center">
                 <Phone className="flex-shrink-0 mr-3 text-blue-400" size={18} />
-                <a href="tel:+1234567890" className="text-gray-400 hover:text-white transition-colors">780-804-0718</a>
+                <a href="tel:+17808040718" className="text-gray-400 hover:text-white transition-colors">780-804-0718</a>
               </div>
               <div className="flex items-center">
                 <Mail className="flex-shrink-0 mr-3 text-blue-400" size={18} />
-                <a href="mailto:info@firstnationcontraction.biz" className="text-gray-400 hover:text-white transition-colors">operations@firstnationcontracting.biz</a>
+                <a href="mailto:operations@firstnationcontracting.biz" className="text-gray-400 hover:text-white transition-colors">operations@firstnationcontracting.biz</a>
               </div>
             </div>
           </div>
